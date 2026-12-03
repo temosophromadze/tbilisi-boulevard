@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#120609">
 <title>Tbilisi Boulevard · Demo by Loyalup</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/400.css">
@@ -141,7 +142,7 @@ form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
 /* SHEETS */
 .overlay{position:absolute;inset:0;z-index:40;background:rgba(8,2,4,.72);opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:50;left:50%;bottom:0;width:100%;max-width:430px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border:1px solid rgba(197,160,89,.35);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.sheet{position:fixed;z-index:50;left:50%;bottom:var(--kb,0px);width:100%;max-width:430px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border:1px solid rgba(197,160,89,.35);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center}
 .sheet{visibility:hidden}.sheet.on{transform:translate(-50%,0);visibility:visible}
 @media(min-width:600px){.app{transform:translateZ(0)}.sheet{position:absolute}}
 .handle{width:40px;height:4px;border-radius:2px;background:rgba(244,239,230,.2)}
@@ -179,7 +180,7 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
-<body>
+<body translate="no">
 <div class="app" id="app">
 
 <!-- HOME -->
@@ -221,9 +222,7 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
     <div class="orn" style="padding-top:22px"><span class="over" style="color:var(--mut)" data-t="follow"></span></div>
     <div class="social">
       <a href="https://www.instagram.com/tbilisiboulevardrestaurant/" target="_blank" rel="noopener" aria-label="Instagram"><span data-ico="ig" data-s="20"></span></a>
-      <span class="s" aria-label="Facebook"><span data-ico="fb" data-s="20"></span></span>
       <span class="s" aria-label="TikTok"><span data-ico="tiktok" data-s="20"></span></span>
-      <span class="s" aria-label="YouTube"><span data-ico="yt" data-s="20"></span></span>
       <span class="s" aria-label="WhatsApp"><span data-ico="wa" data-s="20"></span></span>
       <a href="https://www.google.com/maps/search/?api=1&query=Tbilisi+Boulevard+Passeig+de+Gracia+53+Barcelona" target="_blank" rel="noopener" aria-label="Google Maps"><span data-ico="pin" data-s="20"></span></a>
     </div>
@@ -542,10 +541,10 @@ function route(){
   closeSheet(); window.scrollTo(0,0);
 }
 let openId=null;
-function openSheet(id){closeSheet(true);openId=id;document.getElementById('overlay').classList.add('on');document.getElementById('s-'+id).classList.add('on');
+function openSheet(id){closeSheet(true);openId=id;document.body.style.overflow='hidden';document.getElementById('overlay').classList.add('on');document.getElementById('s-'+id).classList.add('on');
   if(id==='feedback'){document.getElementById('fbForm').style.display='flex';document.getElementById('fbDone').style.display='none';}
 }
-function closeSheet(){if(!openId)return;document.getElementById('s-'+openId).classList.remove('on');document.getElementById('overlay').classList.remove('on');openId=null;}
+function closeSheet(){document.body.style.overflow='';if(!openId)return;document.getElementById('s-'+openId).classList.remove('on');document.getElementById('overlay').classList.remove('on');openId=null;}
 let tt; function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200);}
 
 /* ---------- EVENTS ---------- */
@@ -578,6 +577,12 @@ document.getElementById('fbSend').addEventListener('click',()=>{
 });
 let ty=null; document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});s.addEventListener('touchend',e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>90&&s.scrollTop<=0)closeSheet();ty=null;});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+/* keep sheets above the on-screen keyboard */
+const vv=window.visualViewport;
+function fitVV(){if(!vv)return;const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',kb+'px');document.documentElement.style.setProperty('--vh',vv.height+'px');}
+if(vv){vv.addEventListener('resize',fitVV);vv.addEventListener('scroll',fitVV);fitVV();}
+document.addEventListener('focusin',e=>{const sh=e.target.closest&&e.target.closest('.sheet');if(sh&&e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300);});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(vv&&!document.activeElement.matches('input,textarea'))window.scrollTo(window.scrollX,window.scrollY);},100));
 window.addEventListener('hashchange',route);
 
 /* ---------- INIT ---------- */
