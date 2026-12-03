@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120609">
+<title>Tbilisi Boulevard · Demo by Loyalup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-georgian@5/500.css">
+<style>
+:root{
+  --bg:#120609; --surf:#210b10; --sheet:#18080b; --wine:#5c0f1a;
+  --gold:#c5a059; --gold2:#dcbb78; --iv:#f4efe6; --bei:#e8e2d6; --mut:#a8948c;
+  --grn:#34d399; --amb:#f5b544;
+  --line:rgba(197,160,89,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#070203}
+body{font-family:"Plus Jakarta Sans","Noto Sans Georgian",system-ui,sans-serif;color:var(--iv);min-height:100vh;display:flex;justify-content:center}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.app{position:relative;width:100%;max-width:430px;min-height:100vh;background:var(--bg);overflow-x:hidden}
+@media(min-width:600px){body{padding:28px 0;align-items:flex-start}.app{min-height:860px;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(197,160,89,.15);overflow:hidden}}
+.view{display:none;padding-bottom:36px;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.serif{font-family:Cinzel,serif;font-weight:400}
+.over{font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.muted{color:var(--bei);opacity:.65}
+svg{display:block}
+/* top controls */
+.chip-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(197,160,89,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;font-weight:600}
+.round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(197,160,89,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* HERO */
+.hero{position:relative;height:440px;background:radial-gradient(120% 80% at 70% 20%,#7a2a1c 0%,#3a0d14 45%,#120609 100%);background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,5,10,.55) 0%,rgba(51,8,15,.55) 50%,var(--bg) 100%)}
+.hero .top{position:absolute;z-index:2;top:20px;left:20px;right:20px;display:flex;justify-content:space-between}
+.identity{position:absolute;z-index:2;left:0;right:0;top:140px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 20px}
+.logo{width:112px;height:112px;border-radius:50%;background:#050102;display:grid;place-items:center;overflow:hidden;font-family:Cinzel,serif;color:var(--gold);font-size:38px;letter-spacing:.02em;border:1.5px solid rgba(197,160,89,.8);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.name{font-family:Cinzel,serif;font-size:27px;letter-spacing:.12em}
+.addr{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--bei);opacity:.85}
+.content{padding:8px 20px 0;display:flex;flex-direction:column;gap:14px}
+/* loyalty */
+.loy{padding:5px;border-radius:4px;border:1px solid rgba(197,160,89,.7);background:linear-gradient(135deg,#6b1421,#330a12);text-align:left;width:100%}
+.loy-in{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border:1px solid rgba(197,160,89,.3);border-radius:2px}
+.loy-in .t{flex:1;display:flex;flex-direction:column;gap:4px}
+.loy-in h3{font-family:Cinzel,serif;font-weight:400;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.btn-gold{background:linear-gradient(90deg,#dcbb78,#b8954f);color:#1f0a0d;font-weight:700;letter-spacing:.16em;font-size:12px;border-radius:4px;padding:11px 18px;text-transform:uppercase}
+/* menu card */
+.menu-card{height:96px;border-radius:4px;border:1px solid rgba(197,160,89,.35);display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 18px;background:linear-gradient(90deg,rgba(18,5,8,.92),rgba(18,5,8,.55) 65%,rgba(18,5,8,.15)),center/cover no-repeat;text-align:left;width:100%}
+.menu-card h3{font-family:Cinzel,serif;font-weight:400;font-size:17px;letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(197,160,89,.7);background:rgba(0,0,0,.35)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 2px}
+.orn::before,.orn::after{content:"";width:40px;height:1px;background:rgba(197,160,89,.5)}
+.list{background:var(--surf);border:1px solid rgba(197,160,89,.25);border-radius:4px;padding:0 18px}
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;width:100%;text-align:left;border-bottom:1px solid rgba(197,160,89,.15)}
+.row:last-child{border-bottom:0}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(92,15,26,.7);border:1px solid rgba(197,160,89,.45)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;font-weight:600}
+.row .t span{font-size:12px;color:var(--bei);opacity:.6}
+.social{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.social a,.social span.s{display:grid;place-items:center;background:var(--surf);border:1px solid rgba(197,160,89,.45);border-radius:50%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surf);border:1px solid rgba(197,160,89,.45)}
+.foot{text-align:center;font-size:11px;color:var(--mut);opacity:.75;padding-top:28px}
+.foot b{color:var(--gold);font-weight:600}
+/* JOIN */
+.strip{position:relative;height:190px;background:radial-gradient(120% 90% at 70% 10%,#7a2a1c,#3a0d14 55%,#120609);background-size:cover;background-position:center}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,5,10,.6),var(--bg))}
+.strip .top{position:absolute;z-index:2;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.strip .logo{position:absolute;z-index:2;width:84px;height:84px;left:50%;bottom:-42px;transform:translateX(-50%)}
+.title{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 28px 22px}
+.title h1{font-family:Cinzel,serif;font-weight:400;font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+.title p{font-size:13px;line-height:20px;color:var(--bei);opacity:.7}
+.perks{display:flex;gap:8px;padding:0 20px 24px}
+.perk{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;background:var(--surf);border:1px solid rgba(197,160,89,.2);border-radius:4px;font-size:11px;font-weight:500;color:var(--bei)}
+form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:600}
+.field label i{font-style:normal;font-weight:400;color:var(--mut);margin-left:6px;font-size:12px}
+.inp{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surf);border:1px solid rgba(197,160,89,.25);border-radius:4px;transition:border-color .2s}
+.inp:focus-within{border-color:rgba(197,160,89,.8)}
+.inp input,.inp select{flex:1;min-width:0;background:none;border:0;outline:0;font-size:15px}
+.inp input::placeholder,textarea::placeholder{color:rgba(232,226,214,.4)}
+.inp select{flex:none;appearance:none;-webkit-appearance:none;padding-right:2px;font-weight:500}
+.inp .sep{width:1px;height:24px;background:rgba(197,160,89,.3)}
+.inp input[type=date]{color-scheme:dark}
+.two{display:flex;gap:12px}.two>*{flex:1;min-width:0}
+.hint{font-size:11px;color:var(--mut)}
+.err .inp{border-color:var(--amb)}
+.btn-block{height:56px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.privacy{display:flex;gap:6px;align-items:center;justify-content:center;font-size:11px;color:var(--mut)}
+/* SUCCESS */
+.done{padding:70px 24px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.card{width:100%;aspect-ratio:1.6;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:linear-gradient(135deg,#6b1421 0%,#2a080e 70%);border:1px solid rgba(197,160,89,.6);box-shadow:0 20px 50px rgba(0,0,0,.5);margin:10px 0}
+.card .r{display:flex;justify-content:space-between;align-items:center}
+.stamps{display:flex;gap:8px}
+.stamps span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(197,160,89,.6)}
+.stamps span.on{background:var(--gold)}
+.wallet{background:#000;color:#fff;border:1px solid #333;border-radius:10px;height:50px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:14px}
+/* MENU */
+.mbar{display:flex;align-items:center;gap:12px;padding:16px 20px 14px}
+.mbar .brand{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+.mbar .brand .logo{width:36px;height:36px;border-width:1px;box-shadow:none}
+.mbar .round,.mbar .chip-btn{background:var(--surf);backdrop-filter:none}
+.mtabs{margin:0 20px 14px;display:flex;gap:4px;padding:4px;border-radius:4px;background:var(--surf);border:1px solid rgba(197,160,89,.2)}
+.mtabs button{flex:1;padding:10px 0;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--bei);opacity:.7}
+.mtabs button.on{background:var(--gold);color:#1f0a0d;opacity:1;font-weight:700}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid rgba(197,160,89,.15)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:10px 14px;border-radius:99px;border:1px solid rgba(197,160,89,.35);font-size:12px;font-weight:600;color:var(--bei)}
+.cats button.on{background:var(--iv);border-color:var(--iv);color:#1f0a0d}
+.cats .sbtn{width:38px;height:38px;padding:0;display:grid;place-items:center}
+.search{margin:12px 20px 0;display:none}
+.search.on{display:flex}
+.mcontent{padding:20px 20px 0}
+.chef{height:170px;border-radius:4px;border:1px solid rgba(197,160,89,.35);padding:0 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:linear-gradient(180deg,rgba(18,5,8,.1) 25%,rgba(18,5,8,.95)),center/cover;margin-bottom:26px}
+.chef .r{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.chef h3{font-family:Cinzel,serif;font-weight:400;font-size:19px;text-transform:uppercase}
+.sec-h{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:6px;scroll-margin-top:70px}
+.sec-h h2{font-family:Cinzel,serif;font-weight:400;font-size:20px;letter-spacing:.1em;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.sec-h h2::before,.sec-h h2::after{content:"";width:28px;height:1px;background:rgba(197,160,89,.5)}
+.sec-h p{font-size:12px;color:var(--bei);opacity:.55}
+.item{padding:16px 0;border-bottom:1px solid rgba(197,160,89,.12);display:flex;flex-direction:column;gap:5px}
+.item .l1{display:flex;align-items:center;gap:8px}
+.item .l1 b{font-size:15px;font-weight:600}
+.item .l1 .p{margin-left:auto;font-weight:600;font-size:15px}
+.pop{font-size:8px;font-weight:700;letter-spacing:.16em;color:var(--gold);border:1px solid rgba(197,160,89,.6);padding:3px 7px;border-radius:2px}
+.item .d{font-size:12px;line-height:18px;color:var(--bei);opacity:.6}
+.vars{display:flex;gap:6px;flex-wrap:wrap}
+.vars span{font-size:11px;padding:5px 10px;border-radius:99px;background:var(--surf);border:1px solid rgba(197,160,89,.2);color:var(--bei)}
+.vars span b{color:var(--iv);margin-left:6px}
+.tags{display:flex;gap:6px;padding-top:2px}
+.gap{height:30px}
+.note{display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:4px;background:var(--surf);border:1px solid rgba(197,160,89,.2);font-size:12px;color:var(--bei)}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:40px 0}
+/* SHEETS */
+.overlay{position:absolute;inset:0;z-index:40;background:rgba(8,2,4,.72);opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;left:50%;bottom:0;width:100%;max-width:430px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border:1px solid rgba(197,160,89,.35);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.sheet{visibility:hidden}.sheet.on{transform:translate(-50%,0);visibility:visible}
+@media(min-width:600px){.app{transform:translateZ(0)}.sheet{position:absolute}}
+.handle{width:40px;height:4px;border-radius:2px;background:rgba(244,239,230,.2)}
+.close{position:absolute;right:20px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(244,239,230,.06)}
+.s-ic{margin-top:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(92,15,26,.8);border:1px solid rgba(197,160,89,.6)}
+.sheet .over{margin-top:16px}
+.sheet h2{font-family:Cinzel,serif;font-weight:400;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;text-align:center}
+.sheet .sub{font-size:13px;line-height:20px;color:var(--bei);opacity:.7;text-align:center;margin:8px 0 22px}
+.kv{width:100%;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 16px;background:var(--surf);border:1px solid rgba(197,160,89,.22);border-radius:4px;margin-bottom:10px}
+.kv .t{flex:1;min-width:0}
+.kv small{display:block;font-size:9px;font-weight:600;letter-spacing:.2em;color:var(--mut)}
+.kv b{font-size:15px;font-weight:600;word-break:break-all}
+.copy{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:4px;background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.45);color:var(--gold);font-size:12px;font-weight:600}
+.eye{padding:6px;color:var(--mut)}
+.stars{display:flex;gap:10px;margin-bottom:26px}
+.stars button svg{width:34px;height:34px}
+.ghost{padding:14px 0 4px;font-size:13px;font-weight:600;color:var(--bei);opacity:.7}
+.fbody{width:100%;display:flex;flex-direction:column}
+.fbody .lab{font-size:13px;font-weight:600;margin:0 0 8px}
+.fbody .lab i{font-style:normal;font-weight:400;color:var(--mut);margin-left:6px;font-size:12px}
+.fbody .stars{gap:8px;margin-bottom:18px}
+.fbody .stars svg{width:30px;height:30px}
+textarea{width:100%;height:110px;resize:none;padding:14px 16px;background:var(--surf);border:1px solid rgba(197,160,89,.25);border-radius:4px;outline:0;font-size:14px;margin-bottom:18px}
+textarea:focus{border-color:rgba(197,160,89,.8)}
+.small-note{font-size:11px;color:var(--mut);display:flex;gap:6px;align-items:center;margin:10px 0 22px}
+.langs{width:100%;margin-top:6px}
+.lang{width:100%;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(244,239,230,.07);text-align:left}
+.lang:last-child{border-bottom:0}
+.lang .code{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--gold);background:rgba(197,160,89,.06);border:1px solid rgba(197,160,89,.25)}
+.lang.on .code{background:rgba(197,160,89,.16);border-color:rgba(197,160,89,.8)}
+.lang .t{flex:1}.lang .t b{display:block;font-size:15px;font-weight:600}.lang .t span{font-size:12px;color:var(--mut)}
+.lang .ck{opacity:0}.lang.on .ck{opacity:1}
+.ok{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 6px;text-align:center}
+.toast{position:fixed;z-index:60;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;transition:all .25s;background:var(--iv);color:#1f0a0d;font-size:13px;font-weight:600;padding:12px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero" id="hero">
+    <div class="top">
+      <span></span>
+      <button class="chip-btn" data-open="lang"><span data-ico="lang" data-c="gold" data-s="15"></span><span class="lang-code">ES</span><span data-ico="chevD" data-s="13"></span></button>
+    </div>
+    <div class="identity">
+      <div class="logo"></div>
+      <div class="over" data-t="tagline"></div>
+      <div class="name">TBILISI BOULEVARD</div>
+      <div class="addr"><span data-ico="pin" data-c="gold" data-s="13"></span>Passeig de Gràcia 53 · Barcelona</div>
+    </div>
+  </div>
+  <div class="content">
+    <a class="loy" href="#join">
+      <div class="loy-in">
+        <div class="t">
+          <span class="over" style="font-size:9px" data-t="club"></span>
+          <h3 data-t="become"></h3>
+          <span class="muted" style="font-size:12px" data-t="earn"></span>
+        </div>
+        <span class="btn-gold" data-t="join"></span>
+      </div>
+    </a>
+    <a class="menu-card" id="menuCard" href="#menu">
+      <div><div class="over" style="font-size:9px" data-t="ourmenu"></div><h3 data-t="discover"></h3></div>
+      <span class="arrow"><span data-ico="arrow" data-c="gold" data-s="16"></span></span>
+    </a>
+    <div class="orn"><span class="over" data-t="during"></span></div>
+    <div class="list">
+      <button class="row" data-open="wifi"><span class="ic" data-ico="wifi" data-c="gold" data-s="18"></span><span class="t"><b data-t="wifiRow"></b><span>TbilisiBoulevard_Guest · <i style="font-style:normal" data-t="tapJoin"></i></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
+      <button class="row" data-open="review"><span class="ic" data-ico="star" data-c="gold" data-s="18"></span><span class="t"><b data-t="reviewRow"></b><span data-t="reviewSub"></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
+      <button class="row" data-open="feedback"><span class="ic" data-ico="msg" data-c="gold" data-s="18"></span><span class="t"><b data-t="fbRow"></b><span data-t="fbSub"></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
+      <a class="row" href="https://tbilisiboulevardbcn.com/" target="_blank" rel="noopener"><span class="ic" data-ico="globe" data-c="gold" data-s="18"></span><span class="t"><b data-t="webRow"></b><span>tbilisiboulevardbcn.com</span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></a>
+    </div>
+    <div class="orn" style="padding-top:22px"><span class="over" style="color:var(--mut)" data-t="follow"></span></div>
+    <div class="social">
+      <a href="https://www.instagram.com/tbilisiboulevardrestaurant/" target="_blank" rel="noopener" aria-label="Instagram"><span data-ico="ig" data-s="20"></span></a>
+      <span class="s" aria-label="Facebook"><span data-ico="fb" data-s="20"></span></span>
+      <span class="s" aria-label="TikTok"><span data-ico="tiktok" data-s="20"></span></span>
+      <span class="s" aria-label="YouTube"><span data-ico="yt" data-s="20"></span></span>
+      <span class="s" aria-label="WhatsApp"><span data-ico="wa" data-s="20"></span></span>
+      <a href="https://www.google.com/maps/search/?api=1&query=Tbilisi+Boulevard+Passeig+de+Gracia+53+Barcelona" target="_blank" rel="noopener" aria-label="Google Maps"><span data-ico="pin" data-s="20"></span></a>
+    </div>
+    <div class="foot" data-th="powered"></div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="view" id="v-join">
+  <div class="strip" id="strip">
+    <div class="top">
+      <a class="round" href="#home" aria-label="Back"><span data-ico="back" data-s="18"></span></a>
+      <button class="chip-btn" data-open="lang"><span data-ico="lang" data-c="gold" data-s="15"></span><span class="lang-code">ES</span><span data-ico="chevD" data-s="13"></span></button>
+    </div>
+    <div class="logo"></div>
+  </div>
+  <div class="title">
+    <div class="over" data-t="club"></div>
+    <h1 data-t="become"></h1>
+    <p data-t="joinSub"></p>
+  </div>
+  <div class="perks">
+    <div class="perk"><span data-ico="gift" data-c="gold" data-s="20"></span><span data-t="perk1"></span></div>
+    <div class="perk"><span data-ico="cake" data-c="gold" data-s="20"></span><span data-t="perk2"></span></div>
+    <div class="perk"><span data-ico="wallet" data-c="gold" data-s="20"></span><span data-t="perk3"></span></div>
+  </div>
+  <form id="joinForm" novalidate>
+    <div class="field" id="f-phone"><label data-t="phone"></label>
+      <div class="inp"><select id="cc" aria-label="Country code"><option>🇪🇸 +34</option><option>🇬🇪 +995</option><option>🇬🇧 +44</option><option>🇫🇷 +33</option><option>🇩🇪 +49</option><option>🇷🇺 +7</option><option>🇺🇸 +1</option></select><span data-ico="chevD" data-c="mut" data-s="14"></span><span class="sep"></span><input id="phone" type="tel" inputmode="tel" placeholder="600 000 000" autocomplete="tel-national"></div></div>
+    <div class="two">
+      <div class="field" id="f-first"><label data-t="first"></label><div class="inp"><input id="first" data-ph="firstPh" autocomplete="given-name"></div></div>
+      <div class="field" id="f-last"><label data-t="last"></label><div class="inp"><input id="last" data-ph="lastPh" autocomplete="family-name"></div></div>
+    </div>
+    <div class="field"><label data-t="dob"></label><div class="inp"><input id="dob" type="date"></div><span class="hint" data-t="dobHint"></span></div>
+    <div class="field"><label><span data-t="email"></span><i data-t="optional"></i></label><div class="inp"><input id="email" type="email" placeholder="hello@example.com" autocomplete="email"></div></div>
+    <button class="btn-gold btn-block" type="submit" style="margin-top:8px" data-t="register"></button>
+    <div class="privacy"><span data-ico="lock" data-c="mut" data-s="13"></span><span data-t="privacy"></span></div>
+  </form>
+  <div class="foot" data-th="powered"></div>
+</section>
+
+<!-- JOINED -->
+<section class="view" id="v-joined">
+  <div class="done">
+    <span class="s-ic" style="margin:0"><span data-ico="check" data-c="gold" data-s="26"></span></span>
+    <div class="over" data-t="welcomeOver"></div>
+    <h1 class="serif" style="font-size:24px;letter-spacing:.06em" id="welcomeName"></h1>
+    <p class="muted" style="font-size:13px;line-height:20px" data-t="welcomeSub"></p>
+    <div class="card">
+      <div class="r"><div><div class="over" style="font-size:9px" data-t="club"></div><div class="serif" style="font-size:16px;margin-top:4px">TBILISI BOULEVARD</div></div><div class="logo" style="width:44px;height:44px;box-shadow:none"></div></div>
+      <div class="stamps"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="r" style="font-size:12px"><span class="muted" id="cardName"></span><span style="color:var(--gold);font-weight:600" data-t="stampGift"></span></div>
+    </div>
+    <button class="wallet" data-toast="walletToast"><span data-ico="wallet" data-s="18"></span><span data-t="addWallet"></span></button>
+    <a class="ghost" href="#home" data-t="backHome"></a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="view" id="v-menu">
+  <div class="mbar">
+    <a class="round" href="#home" aria-label="Back"><span data-ico="back" data-s="18"></span></a>
+    <div class="brand"><div class="logo"></div><div><div class="serif" style="font-size:13px;letter-spacing:.08em">TBILISI BOULEVARD</div><div class="over" style="font-size:9px" id="menuTitle"></div></div></div>
+    <button class="chip-btn" data-open="lang" style="padding:0 8px 0 10px"><span class="lang-code">ES</span><span data-ico="chevD" data-s="12"></span></button>
+  </div>
+  <div class="mtabs" id="mtabs"></div>
+  <div class="cats" id="cats"></div>
+  <div class="search inp" id="searchBox"><span data-ico="search" data-c="mut" data-s="18"></span><input id="q" data-ph="searchPh"></div>
+  <div class="mcontent" id="mcontent"></div>
+  <div class="foot" data-th="powered"></div>
+</section>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- SHEET: WIFI -->
+<div class="sheet" id="s-wifi" role="dialog" aria-modal="true">
+  <span class="handle"></span><button class="close" data-close aria-label="Close"><span data-ico="x" data-c="bei" data-s="16"></span></button>
+  <span class="s-ic"><span data-ico="wifi" data-c="gold" data-s="26"></span></span>
+  <div class="over" data-t="complimentary"></div>
+  <h2 data-t="wifiTitle"></h2>
+  <p class="sub" data-t="wifiSub"></p>
+  <div class="kv"><div class="t"><small data-t="network"></small><b>TbilisiBoulevard_Guest</b></div><button class="copy" data-copy="TbilisiBoulevard_Guest"><span data-ico="copy" data-c="gold" data-s="14"></span><span data-t="copy"></span></button></div>
+  <div class="kv"><div class="t"><small data-t="password"></small><b id="pw">••••••••••</b></div><button class="eye" id="pwEye" aria-label="Show password"><span data-ico="eye" data-c="mut" data-s="18"></span></button><button class="copy" data-copy="Georgia2026"><span data-ico="copy" data-c="gold" data-s="14"></span><span data-t="copy"></span></button></div>
+  <button class="btn-gold btn-block" style="margin-top:12px" data-toast="wifiToast"><span data-ico="wifi" data-c="dk" data-s="17"></span><span data-t="connect"></span></button>
+  <p class="sub" style="font-size:11px;line-height:16px;margin:12px 0 0;color:var(--mut);opacity:1" data-t="wifiHint"></p>
+</div>
+
+<!-- SHEET: REVIEW -->
+<div class="sheet" id="s-review" role="dialog" aria-modal="true">
+  <span class="handle"></span><button class="close" data-close aria-label="Close"><span data-ico="x" data-c="bei" data-s="16"></span></button>
+  <span class="s-ic"><span data-ico="star" data-c="gold" data-s="26"></span></span>
+  <div class="over" data-t="googleOver"></div>
+  <h2 data-t="enjoyed"></h2>
+  <p class="sub" data-t="googleSub"></p>
+  <div class="stars" id="rStars"></div>
+  <a class="btn-gold btn-block" id="gBtn" href="https://www.google.com/maps/search/?api=1&query=Tbilisi+Boulevard+Passeig+de+Gracia+53+Barcelona" target="_blank" rel="noopener"><span data-ico="ext" data-c="dk" data-s="17"></span><span data-t="writeReview"></span></a>
+  <button class="ghost" data-close data-t="later"></button>
+</div>
+
+<!-- SHEET: FEEDBACK -->
+<div class="sheet" id="s-feedback" role="dialog" aria-modal="true">
+  <span class="handle"></span><button class="close" data-close aria-label="Close"><span data-ico="x" data-c="bei" data-s="16"></span></button>
+  <div id="fbForm" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <span class="s-ic"><span data-ico="msg" data-c="gold" data-s="26"></span></span>
+    <div class="over" data-t="privateOver"></div>
+    <h2 data-t="tellManager"></h2>
+    <p class="sub" data-t="fbIntro"></p>
+    <div class="fbody">
+      <div class="lab" data-t="howVisit"></div>
+      <div class="stars" id="fStars"></div>
+      <div class="lab" data-t="yourMsg"></div>
+      <textarea id="fbMsg" data-ph="msgPh"></textarea>
+      <div class="lab"><span data-t="contact"></span><i data-t="optional"></i></div>
+      <div class="two"><div class="inp" style="height:50px"><input data-ph="yourName"></div><div class="inp" style="height:50px"><input data-ph="emailPhone"></div></div>
+      <div class="small-note"><span data-ico="lock" data-c="mut" data-s="13"></span><span data-t="anon"></span></div>
+      <button class="btn-gold btn-block" id="fbSend" data-t="sendManager"></button>
+    </div>
+  </div>
+  <div id="fbDone" class="ok" style="display:none">
+    <span class="s-ic"><span data-ico="check" data-c="gold" data-s="26"></span></span>
+    <h2 data-t="thanks"></h2>
+    <p class="sub" style="margin-bottom:10px" data-t="thanksSub"></p>
+    <button class="btn-gold btn-block" data-close data-t="done"></button>
+  </div>
+</div>
+
+<!-- SHEET: LANGUAGE -->
+<div class="sheet" id="s-lang" role="dialog" aria-modal="true" style="align-items:stretch">
+  <span class="handle" style="align-self:center"></span><button class="close" data-close aria-label="Close"><span data-ico="x" data-c="bei" data-s="16"></span></button>
+  <h2 style="text-align:left;margin-top:20px" data-t="chooseLang"></h2>
+  <p class="sub" style="text-align:left;margin:6px 0 8px" data-t="langSub"></p>
+  <div class="langs" id="langs"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const LOCAL={logo:"images/logo.webp",cover:"images/cover.webp",wine:"images/wine.webp",food:"images/food.webp",bar:"images/bar.webp"};
+const IMG={
+  logo:"https://tbilisiboulevardbcn.com/wp-content/uploads/2026/10/cropped-TbilisiboulevardLogo-270x270.webp",
+  cover:"https://tbilisiboulevardbcn.com/wp-content/uploads/2026/10/Tbilisi-Restaurant-Georgian-Gastroconcept-1536x1024.webp",
+  wine:"https://tbilisiboulevardbcn.com/wp-content/uploads/2026/10/Tbilisi-Boulevard-Barcelona-wine-1229x1536.webp",
+  food:"https://tbilisiboulevardbcn.com/wp-content/uploads/2026/10/Restaurante-Georgiano-en-Barcelona-1229x1536.webp",
+  bar:"https://tbilisiboulevardbcn.com/wp-content/uploads/2026/10/Tbilisi-Boulevard-Barcelona-Cocteleria--1229x1536.webp"
+};
+const COL={gold:"#c5a059",mut:"#a8948c",bei:"#e8e2d6",dk:"#1f0a0d",iv:"#f4efe6"};
+const P={
+ lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+ chevD:'<path d="m6 9 6 6 6-6"/>',chevR:'<path d="m9 18 6-6-6-6"/>',back:'<path d="m15 18-6-6 6-6"/>',arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ wifi:'<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+ star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+ tiktok:'<path d="M16 3a4.5 4.5 0 0 0 4 4v3.2a7.6 7.6 0 0 1-4-1.2v6.5A5.5 5.5 0 1 1 10.5 10v3.3a2.3 2.3 0 1 0 2.2 2.2V3z"/>',
+ yt:'<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+ wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c0 3 2 5 5 5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+ ig:'<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+ gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+ cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ nut:'<path d="M12 2a5 5 0 0 1 5 5c0 6-5 13-5 13S7 13 7 7a5 5 0 0 1 5-5z"/><path d="M12 7v6"/>',
+ wheat:'<path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>',
+ milk:'<path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/>',
+ grape:'<circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="9" r="2.5"/><circle cx="12" cy="14" r="2.5"/><circle cx="12" cy="19.5" r="2"/><path d="M12 6.5V2"/>',
+ egg:'<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/>'
+};
+const ico=(k,c='iv',s=20,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?COL[c]||c:'none'}" stroke="${fill?'none':(COL[c]||c)}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+function paintIcons(root=document){root.querySelectorAll('[data-ico]').forEach(e=>{e.innerHTML=ico(e.dataset.ico,e.dataset.c||'iv',+e.dataset.s||20)});}
+
+/* ---------- I18N ---------- */
+const LANGS=[['es','ES','Español','Spanish'],['en','EN','English','English'],['ca','CA','Català','Catalan'],['ru','RU','Русский','Russian'],['ka','KA','ქართული','Georgian']];
+const T={
+es:{tagline:"Restaurante georgiano",club:"Tbilisi Club",become:"Hazte miembro",earn:"Privilegios en cada visita",join:"Unirme",ourmenu:"Nuestra carta",discover:"Descubre la carta",during:"Durante tu visita",wifiRow:"Conectarse al Wi-Fi",tapJoin:"toca para unirte",reviewRow:"Opina en Google",reviewSub:"Comparte tu experiencia",fbRow:"Opinión privada",fbSub:"La lee personalmente nuestro gerente",webRow:"Visita nuestra web",follow:"Síguenos",powered:"Demo · Powered by <b>Loyalup</b>",
+joinSub:"Únete en menos de un minuto. Tu tarjeta digital se guarda directamente en tu móvil.",perk1:"Regalo de bienvenida",perk2:"Detalle de cumpleaños",perk3:"Tarjeta en el móvil",phone:"Teléfono",first:"Nombre",firstPh:"Tu nombre",last:"Apellido",lastPh:"Tu apellido",dob:"Fecha de nacimiento",dobHint:"Te enviaremos un detalle por tu cumpleaños",email:"Email",optional:"opcional",register:"Registrarme",privacy:"Tus datos son privados y nunca se comparten",fillReq:"Completa los campos obligatorios",
+welcomeOver:"Bienvenido al club",welcomeSub:"Tu tarjeta está lista. Añádela a tu cartera y muéstrala en tu próxima visita.",stampGift:"1/8 · regalo de bienvenida",addWallet:"Añadir a la cartera",walletToast:"Demo: se añadiría a Apple / Google Wallet",backHome:"Volver al inicio",
+carta:"Carta",vinos:"Vinos",cocteles:"Cócteles",chef:"Recomendación del chef",searchPh:"Buscar platos",allergy:"¿Alergias? Pregunta a nuestro equipo — te ayudaremos encantados.",nores:"Sin resultados",popular:"POPULAR",
+complimentary:"Cortesía de la casa",wifiTitle:"Conectar al Wi-Fi",wifiSub:"Únete a nuestra red de invitados y disfruta de tu visita.",network:"RED",password:"CONTRASEÑA",copy:"Copiar",copied:"Copiado",connect:"Conectar automáticamente",wifiHint:"Si no se conecta, copia la contraseña y únete desde los ajustes Wi-Fi de tu móvil.",wifiToast:"Demo: tu móvil se conectaría a la red",
+googleOver:"Reseña en Google",enjoyed:"¿Disfrutaste tu visita?",googleSub:"Unas palabras en Google ayudan a otros a descubrir Tbilisi Boulevard. Solo lleva un minuto.",writeReview:"Escribir reseña en Google",later:"Quizás más tarde",
+privateOver:"Opinión privada",tellManager:"Habla con el gerente",fbIntro:"Tu mensaje va directamente a nuestro gerente — nunca se publica.",howVisit:"¿Cómo fue tu visita?",yourMsg:"Tu mensaje",msgPh:"¿Qué te encantó o qué podemos mejorar?",contact:"Contacto para responderte",yourName:"Tu nombre",emailPhone:"Email o teléfono",anon:"Déjalo vacío para seguir en el anonimato",sendManager:"Enviar al gerente",thanks:"¡Gracias!",thanksSub:"Nuestro gerente leerá tu mensaje hoy mismo.",done:"Hecho",rateFirst:"Elige una puntuación",
+chooseLang:"Elige idioma",langSub:"La carta y esta página se mostrarán en tu idioma."},
+en:{tagline:"Georgian restaurant",club:"Tbilisi Club",become:"Become a member",earn:"Earn privileges with every visit",join:"Join",ourmenu:"Our menu",discover:"Discover the menu",during:"During your visit",wifiRow:"Connect to Wi-Fi",tapJoin:"tap to join",reviewRow:"Review us on Google",reviewSub:"Share your experience with others",fbRow:"Share private feedback",fbSub:"Read personally by our manager",webRow:"Visit our website",follow:"Follow us",powered:"Demo · Powered by <b>Loyalup</b>",
+joinSub:"Join in under a minute. Your digital card is saved straight to your phone.",perk1:"Welcome gift",perk2:"Birthday treat",perk3:"Wallet card",phone:"Phone number",first:"First name",firstPh:"Your first name",last:"Last name",lastPh:"Your last name",dob:"Date of birth",dobHint:"We’ll send you a treat on your birthday",email:"Email",optional:"optional",register:"Register",privacy:"Your details are private and never shared",fillReq:"Please fill in the required fields",
+welcomeOver:"Welcome to the club",welcomeSub:"Your card is ready. Add it to your wallet and show it on your next visit.",stampGift:"1/8 · welcome stamp",addWallet:"Add to Wallet",walletToast:"Demo: would be added to Apple / Google Wallet",backHome:"Back to start",
+carta:"Food",vinos:"Wines",cocteles:"Cocktails",chef:"Chef’s recommendation",searchPh:"Search dishes",allergy:"Allergies? Ask our team — we’re happy to help.",nores:"No results",popular:"POPULAR",
+complimentary:"Complimentary",wifiTitle:"Connect to Wi-Fi",wifiSub:"Join our guest network — enjoy your stay with us.",network:"NETWORK",password:"PASSWORD",copy:"Copy",copied:"Copied",connect:"Connect automatically",wifiHint:"If it doesn’t connect, copy the password and join from your phone’s Wi-Fi settings.",wifiToast:"Demo: your phone would join the network",
+googleOver:"Google review",enjoyed:"Enjoyed your visit?",googleSub:"A few words on Google help other guests discover Tbilisi Boulevard. It only takes a minute.",writeReview:"Write a review on Google",later:"Maybe later",
+privateOver:"Private feedback",tellManager:"Tell the manager",fbIntro:"Your message goes directly to our manager — it is never posted publicly.",howVisit:"How was your visit?",yourMsg:"Your message",msgPh:"What did you love, or what could we do better?",contact:"Contact for a reply",yourName:"Your name",emailPhone:"Email or phone",anon:"Leave it empty to stay anonymous",sendManager:"Send to manager",thanks:"Thank you!",thanksSub:"Our manager will read your message today.",done:"Done",rateFirst:"Please pick a rating",
+chooseLang:"Choose language",langSub:"The menu and this page will be shown in your language."},
+ca:{tagline:"Restaurant georgià",club:"Tbilisi Club",become:"Fes-te membre",earn:"Privilegis a cada visita",join:"Unir-me",ourmenu:"La nostra carta",discover:"Descobreix la carta",during:"Durant la teva visita",wifiRow:"Connecta’t al Wi-Fi",tapJoin:"toca per unir-te",reviewRow:"Opina a Google",reviewSub:"Comparteix la teva experiència",fbRow:"Opinió privada",fbSub:"La llegeix personalment el nostre gerent",webRow:"Visita el nostre web",follow:"Segueix-nos",powered:"Demo · Powered by <b>Loyalup</b>",
+joinSub:"Uneix-te en menys d’un minut. La teva targeta digital es desa directament al mòbil.",perk1:"Regal de benvinguda",perk2:"Detall d’aniversari",perk3:"Targeta al mòbil",phone:"Telèfon",first:"Nom",firstPh:"El teu nom",last:"Cognom",lastPh:"El teu cognom",dob:"Data de naixement",dobHint:"T’enviarem un detall pel teu aniversari",email:"Correu",optional:"opcional",register:"Registrar-me",privacy:"Les teves dades són privades i mai es comparteixen",fillReq:"Omple els camps obligatoris",
+welcomeOver:"Benvingut al club",welcomeSub:"La teva targeta és a punt. Afegeix-la a la cartera i ensenya-la a la propera visita.",stampGift:"1/8 · segell de benvinguda",addWallet:"Afegir a la cartera",walletToast:"Demo: s’afegiria a Apple / Google Wallet",backHome:"Tornar a l’inici",
+carta:"Carta",vinos:"Vins",cocteles:"Còctels",chef:"Recomanació del xef",searchPh:"Cercar plats",allergy:"Al·lèrgies? Pregunta al nostre equip.",nores:"Sense resultats",popular:"POPULAR",
+complimentary:"Cortesia de la casa",wifiTitle:"Connectar al Wi-Fi",wifiSub:"Uneix-te a la nostra xarxa de convidats.",network:"XARXA",password:"CONTRASENYA",copy:"Copiar",copied:"Copiat",connect:"Connectar automàticament",wifiHint:"Si no es connecta, copia la contrasenya i uneix-te des dels ajustos Wi-Fi.",wifiToast:"Demo: el mòbil es connectaria a la xarxa",
+googleOver:"Ressenya a Google",enjoyed:"Has gaudit de la visita?",googleSub:"Unes paraules a Google ajuden altres a descobrir Tbilisi Boulevard.",writeReview:"Escriure ressenya a Google",later:"Potser més tard",
+privateOver:"Opinió privada",tellManager:"Parla amb el gerent",fbIntro:"El teu missatge va directament al gerent — mai es publica.",howVisit:"Com ha anat la visita?",yourMsg:"El teu missatge",msgPh:"Què t’ha encantat o què podem millorar?",contact:"Contacte per respondre’t",yourName:"El teu nom",emailPhone:"Correu o telèfon",anon:"Deixa-ho buit per ser anònim",sendManager:"Enviar al gerent",thanks:"Gràcies!",thanksSub:"El gerent llegirà el teu missatge avui.",done:"Fet",rateFirst:"Tria una puntuació",
+chooseLang:"Tria l’idioma",langSub:"La carta i aquesta pàgina es mostraran en el teu idioma."},
+ru:{tagline:"Грузинский ресторан",club:"Tbilisi Club",become:"Станьте участником",earn:"Привилегии при каждом визите",join:"Вступить",ourmenu:"Наше меню",discover:"Открыть меню",during:"Во время визита",wifiRow:"Подключиться к Wi-Fi",tapJoin:"нажмите для входа",reviewRow:"Отзыв в Google",reviewSub:"Поделитесь впечатлениями",fbRow:"Личный отзыв",fbSub:"Его лично прочитает менеджер",webRow:"Наш сайт",follow:"Мы в соцсетях",powered:"Demo · Powered by <b>Loyalup</b>",
+joinSub:"Вступите меньше чем за минуту. Цифровая карта сохранится прямо в телефоне.",perk1:"Приветственный подарок",perk2:"Подарок на день рождения",perk3:"Карта в телефоне",phone:"Телефон",first:"Имя",firstPh:"Ваше имя",last:"Фамилия",lastPh:"Ваша фамилия",dob:"Дата рождения",dobHint:"Мы поздравим вас с днём рождения",email:"Email",optional:"необязательно",register:"Зарегистрироваться",privacy:"Ваши данные конфиденциальны",fillReq:"Заполните обязательные поля",
+welcomeOver:"Добро пожаловать в клуб",welcomeSub:"Ваша карта готова. Добавьте её в кошелёк и покажите при следующем визите.",stampGift:"1/8 · приветственный штамп",addWallet:"Добавить в кошелёк",walletToast:"Демо: карта добавится в Apple / Google Wallet",backHome:"На главную",
+carta:"Кухня",vinos:"Вина",cocteles:"Коктейли",chef:"Рекомендация шефа",searchPh:"Поиск блюд",allergy:"Аллергия? Спросите нашу команду — мы поможем.",nores:"Ничего не найдено",popular:"ХИТ",
+complimentary:"Бесплатно",wifiTitle:"Подключиться к Wi-Fi",wifiSub:"Гостевая сеть — приятного отдыха.",network:"СЕТЬ",password:"ПАРОЛЬ",copy:"Копировать",copied:"Скопировано",connect:"Подключиться автоматически",wifiHint:"Если не подключается, скопируйте пароль и войдите через настройки Wi-Fi.",wifiToast:"Демо: телефон подключится к сети",
+googleOver:"Отзыв в Google",enjoyed:"Понравился визит?",googleSub:"Пара слов в Google поможет другим гостям узнать о Tbilisi Boulevard.",writeReview:"Написать отзыв в Google",later:"Может быть позже",
+privateOver:"Личный отзыв",tellManager:"Написать менеджеру",fbIntro:"Сообщение получит только менеджер — оно не публикуется.",howVisit:"Как прошёл визит?",yourMsg:"Ваше сообщение",msgPh:"Что понравилось или что можно улучшить?",contact:"Контакт для ответа",yourName:"Ваше имя",emailPhone:"Email или телефон",anon:"Оставьте пустым, чтобы остаться анонимным",sendManager:"Отправить менеджеру",thanks:"Спасибо!",thanksSub:"Менеджер прочитает ваше сообщение сегодня.",done:"Готово",rateFirst:"Выберите оценку",
+chooseLang:"Выберите язык",langSub:"Меню и эта страница будут на вашем языке."},
+ka:{tagline:"ქართული რესტორანი",club:"Tbilisi Club",become:"გახდი წევრი",earn:"პრივილეგიები ყოველ ვიზიტზე",join:"შეუერთდი",ourmenu:"ჩვენი მენიუ",discover:"ნახე მენიუ",during:"ვიზიტის დროს",wifiRow:"Wi-Fi-ზე დაკავშირება",tapJoin:"შეეხე შესაერთებლად",reviewRow:"შეფასება Google-ზე",reviewSub:"გაგვიზიარე შთაბეჭდილება",fbRow:"პირადი შეფასება",fbSub:"პირადად წაიკითხავს მენეჯერი",webRow:"ჩვენი ვებგვერდი",follow:"გამოგვყევი",powered:"Demo · Powered by <b>Loyalup</b>",
+joinSub:"შეუერთდი წუთზე ნაკლებ დროში. ციფრული ბარათი ტელეფონში შეინახება.",perk1:"მისასალმებელი საჩუქარი",perk2:"დაბადების დღის საჩუქარი",perk3:"ბარათი ტელეფონში",phone:"ტელეფონი",first:"სახელი",firstPh:"შენი სახელი",last:"გვარი",lastPh:"შენი გვარი",dob:"დაბადების თარიღი",dobHint:"დაბადების დღეზე საჩუქარს გამოგიგზავნით",email:"ელფოსტა",optional:"არასავალდებულო",register:"რეგისტრაცია",privacy:"შენი მონაცემები კონფიდენციალურია",fillReq:"შეავსე სავალდებულო ველები",
+welcomeOver:"კეთილი იყოს შენი მობრძანება",welcomeSub:"ბარათი მზადაა. დაამატე საფულეში და აჩვენე შემდეგ ვიზიტზე.",stampGift:"1/8 · მისასალმებელი შტამპი",addWallet:"საფულეში დამატება",walletToast:"დემო: დაემატება Apple / Google Wallet-ში",backHome:"მთავარზე დაბრუნება",
+carta:"სამზარეულო",vinos:"ღვინო",cocteles:"კოქტეილები",chef:"შეფის რეკომენდაცია",searchPh:"კერძის ძებნა",allergy:"ალერგია? ჰკითხე ჩვენს გუნდს.",nores:"ვერაფერი მოიძებნა",popular:"პოპულარული",
+complimentary:"უფასო",wifiTitle:"Wi-Fi-ზე დაკავშირება",wifiSub:"შეუერთდი სტუმრების ქსელს.",network:"ქსელი",password:"პაროლი",copy:"კოპირება",copied:"დაკოპირდა",connect:"ავტომატური დაკავშირება",wifiHint:"თუ არ უკავშირდება, დააკოპირე პაროლი და შედი Wi-Fi პარამეტრებიდან.",wifiToast:"დემო: ტელეფონი ქსელს დაუკავშირდება",
+googleOver:"Google შეფასება",enjoyed:"მოგეწონა ვიზიტი?",googleSub:"რამდენიმე სიტყვა Google-ზე სხვა სტუმრებს დაეხმარება.",writeReview:"დაწერე შეფასება Google-ზე",later:"მოგვიანებით",
+privateOver:"პირადი შეფასება",tellManager:"მისწერე მენეჯერს",fbIntro:"შეტყობინებას მხოლოდ მენეჯერი ნახავს.",howVisit:"როგორი იყო ვიზიტი?",yourMsg:"შენი შეტყობინება",msgPh:"რა მოგეწონა ან რა გავაუმჯობესოთ?",contact:"კონტაქტი პასუხისთვის",yourName:"სახელი",emailPhone:"ელფოსტა ან ტელეფონი",anon:"დატოვე ცარიელი ანონიმურობისთვის",sendManager:"გაგზავნა",thanks:"გმადლობთ!",thanksSub:"მენეჯერი დღესვე წაიკითხავს.",done:"მზადაა",rateFirst:"აირჩიე შეფასება",
+chooseLang:"აირჩიე ენა",langSub:"მენიუ და ეს გვერდი შენს ენაზე გამოჩნდება."}
+};
+let L=localStorageGet('tb-lang')||'es';
+function localStorageGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function localStorageSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const t=k=>(T[L]&&T[L][k])??T.en[k]??k;
+
+/* ---------- MENU DATA (demo) ---------- */
+const MENU={
+ carta:[
+  {id:'ent',n:{es:'Entrantes',en:'Starters',ca:'Entrants',ru:'Закуски',ka:'წასახემსებელი'},d:{es:'Entrantes fríos y calientes para compartir',en:'Cold & warm starters to share'},items:[
+   {n:'Pkhali trio',p:'11.00',d:{es:'Paté de espinaca, remolacha y puerro con nueces y granada',en:'Spinach, beetroot and leek pâtés with walnuts and pomegranate'},tags:['leaf:g','nut:a']},
+   {n:'Badrijani',p:'10.50',pop:1,d:{es:'Rollitos de berenjena frita con pasta de nuez y ajo',en:'Fried aubergine rolls with walnut paste and garlic'},tags:['leaf:g','nut:a']},
+   {n:'Georgian salad',p:'9.00',d:{es:'Tomate, pepino, cebolla roja y aliño de nuez',en:'Tomato, cucumber, red onion, walnut dressing, Kakheti oil'},tags:['leaf:g','nut:a']}]},
+  {id:'kha',n:{es:'Khachapuri',en:'Khachapuri',ca:'Khachapuri',ru:'Хачапури',ka:'ხაჭაპური'},d:{es:'Pan georgiano con queso, recién horneado',en:'Georgian cheese bread, freshly baked'},items:[
+   {n:'Khachapuri Adjaruli',p:'16.00',pop:1,d:{es:'Barca de pan, queso sulguni, yema y mantequilla',en:'Boat-shaped bread, sulguni cheese, egg yolk, butter'},tags:['wheat:a','milk:a','egg:a']},
+   {n:'Khachapuri Imeruli',p:'14.00',d:{es:'Pan redondo relleno de queso imeruli',en:'Round bread filled with imeruli cheese'},tags:['wheat:a','milk:a']}]},
+  {id:'khi',n:{es:'Khinkali',en:'Khinkali',ca:'Khinkali',ru:'Хинкали',ka:'ხინკალი'},d:{es:'Dumplings plisados a mano, se comen con las manos',en:'Hand-pleated dumplings, eaten by hand'},items:[
+   {n:'Khinkali Kalakuri',p:'9.00',pop:1,d:{es:'Ternera y cerdo, hierbas y caldo en su interior',en:'Beef and pork, herbs, rich broth inside'},v:[['5 pcs','9.00'],['10 pcs','17.00']],tags:['wheat:a']},
+   {n:'Mushroom khinkali',p:'8.50',d:{es:'Setas del bosque, cebolla y hierbas',en:'Forest mushrooms, onion and herbs'},v:[['5 pcs','8.50'],['10 pcs','16.00']],tags:['leaf:g','wheat:a']}]},
+  {id:'pri',n:{es:'Principales',en:'Mains',ca:'Principals',ru:'Основные блюда',ka:'ძირითადი კერძები'},d:{es:'Clásicos georgianos a la brasa y al horno',en:'Georgian classics from the grill and oven'},items:[
+   {n:'Mtsvadi',p:'19.50',d:{es:'Brochetas de cerdo a la brasa con cebolla y tkemali',en:'Grilled pork skewers with onion and tkemali sauce'},tags:[]},
+   {n:'Chkmeruli',p:'21.00',pop:1,d:{es:'Pollo crujiente en salsa de ajo y nata',en:'Crispy chicken in garlic cream sauce'},tags:['milk:a']}]},
+  {id:'pos',n:{es:'Postres',en:'Desserts',ca:'Postres',ru:'Десерты',ka:'დესერტი'},d:{es:'Un final dulce',en:'A sweet finish'},items:[
+   {n:'Pelamushi',p:'7.00',d:{es:'Crema de mosto de uva con nueces',en:'Grape must pudding with walnuts'},tags:['leaf:g','nut:a']},
+   {n:'Churchkhela',p:'6.50',d:{es:'Nueces bañadas en zumo de uva',en:'Walnuts dipped in thickened grape juice'},tags:['leaf:g','nut:a']}]}
+ ],
+ vinos:[
+  {id:'tin',n:{es:'Tintos',en:'Red wines',ca:'Negres',ru:'Красные',ka:'წითელი'},d:{es:'Saperavi y más, de Kakheti',en:'Saperavi and more, from Kakheti'},items:[
+   {n:'Saperavi, Kakheti',p:'6.50',d:{es:'Seco, fruta negra y especias',en:'Dry, dark fruit and spice'},v:[['Copa','6.50'],['Botella','32.00']],tags:['grape:g']},
+   {n:'Kindzmarauli',p:'7.00',pop:1,d:{es:'Semidulce, cereza madura',en:'Semi-sweet, ripe cherry'},v:[['Copa','7.00'],['Botella','34.00']],tags:['grape:g']},
+   {n:'Mukuzani',p:'38.00',d:{es:'Crianza en roble, elegante',en:'Oak-aged, elegant and structured'},tags:['grape:g']}]},
+  {id:'bla',n:{es:'Blancos y ámbar',en:'White & amber',ca:'Blancs i ambre',ru:'Белые и янтарные',ka:'თეთრი და ქარვისფერი'},d:{es:'Incluye vino de ánfora (qvevri)',en:'Including qvevri amber wines'},items:[
+   {n:'Tsinandali',p:'6.00',d:{es:'Fresco y floral',en:'Fresh and floral'},v:[['Copa','6.00'],['Botella','29.00']],tags:['grape:g']},
+   {n:'Rkatsiteli Qvevri',p:'42.00',pop:1,d:{es:'Vino ámbar fermentado en ánfora',en:'Amber wine fermented in clay qvevri'},tags:['grape:g']}]}
+ ],
+ cocteles:[
+  {id:'sig',n:{es:'De autor',en:'Signature',ca:'D’autor',ru:'Авторские',ka:'საავტორო'},d:{es:'Creaciones de nuestra coctelería',en:'Created in our cocktail room'},items:[
+   {n:'Tbilisi Negroni',p:'12.00',pop:1,d:{es:'Ginebra, vermut, chacha y bitter',en:'Gin, vermouth, chacha and bitter'},tags:[]},
+   {n:'Tarragon Spritz',p:'11.00',d:{es:'Estragón, prosecco y soda',en:'Tarragon, prosecco and soda'},tags:[]},
+   {n:'Pomegranate Sour',p:'11.50',d:{es:'Chacha, granada, limón y clara',en:'Chacha, pomegranate, lemon, egg white'},tags:['egg:a']}]},
+  {id:'sin',n:{es:'Sin alcohol',en:'Alcohol-free',ca:'Sense alcohol',ru:'Безалкогольные',ka:'უალკოჰოლო'},d:{es:'Igual de especiales',en:'Just as special'},items:[
+   {n:'Lagidze Lemonade',p:'5.00',d:{es:'Limonada georgiana de estragón',en:'Georgian tarragon lemonade'},tags:['leaf:g']},
+   {n:'Feijoa Fizz',p:'6.00',d:{es:'Feijoa, lima y tónica',en:'Feijoa, lime and tonic'},tags:['leaf:g']}]}
+ ]
+};
+let tab='carta', curCat=null;
+const loc=o=>typeof o==='string'?o:(o[L]||o.en||o.es);
+
+/* ---------- RENDER ---------- */
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll('.lang-code').forEach(e=>e.textContent=L.toUpperCase());
+  renderLangs(); renderMenu();
+}
+function renderLangs(){
+  document.getElementById('langs').innerHTML=LANGS.map(([k,c,n,en])=>`<button class="lang ${k===L?'on':''}" data-lang="${k}"><span class="code">${c}</span><span class="t"><b>${n}</b><span>${en}</span></span><span class="ck">${ico('check','gold',20)}</span></button>`).join('');
+}
+function renderMenu(){
+  const secs=MENU[tab];
+  document.getElementById('menuTitle').textContent=t(tab).toUpperCase();
+  document.getElementById('mtabs').innerHTML=['carta','vinos','cocteles'].map(k=>`<button class="${k===tab?'on':''}" data-tab="${k}">${t(k).toUpperCase()}</button>`).join('');
+  document.getElementById('cats').innerHTML=`<button class="sbtn" id="sToggle" aria-label="Search">${ico('search','iv',18)}</button>`+secs.map((s,i)=>`<button data-cat="${s.id}" class="${(curCat?curCat===s.id:i===0)?'on':''}">${loc(s.n)}</button>`).join('');
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  const ck={carta:'food',vinos:'wine',cocteles:'bar'}[tab]; const chefImg=LOCAL[ck]+"'),url('"+IMG[ck];
+  const chefItem={carta:['Khachapuri Adjaruli','16.00',{es:'Barca de pan, queso sulguni, yema y mantequilla',en:'Boat-shaped bread, sulguni cheese, egg yolk, butter'}],vinos:['Rkatsiteli Qvevri','42.00',{es:'Vino ámbar fermentado en ánfora',en:'Amber wine fermented in clay qvevri'}],cocteles:['Tbilisi Negroni','12.00',{es:'Ginebra, vermut, chacha y bitter',en:'Gin, vermouth, chacha and bitter'}]}[tab];
+  let h='';
+  if(!q) h+=`<div class="chef" style="background-image:linear-gradient(180deg,rgba(18,5,8,.1) 25%,rgba(18,5,8,.95)),url('${chefImg}'),radial-gradient(110% 90% at 70% 20%,#7a2a1c,#2a080e)"><div class="over" style="font-size:9px">${t('chef')}</div><div class="r"><h3>${chefItem[0]}</h3><b>€${chefItem[1]}</b></div><span class="muted" style="font-size:12px">${loc(chefItem[2])}</span></div>`;
+  let count=0;
+  for(const s of secs){
+    const items=s.items.filter(it=>!q||it.n.toLowerCase().includes(q)||loc(it.d).toLowerCase().includes(q));
+    if(!items.length) continue;
+    h+=`<div class="sec-h" id="sec-${s.id}"><h2>${loc(s.n)}</h2><p>${loc(s.d)}</p></div>`;
+    for(const it of items){count++;
+      h+=`<div class="item"><div class="l1"><b>${it.n}</b>${it.pop?`<span class="pop">${t('popular')}</span>`:''}<span class="p">€${it.p}</span></div><div class="d">${loc(it.d)}</div>`+
+      (it.v?`<div class="vars">${it.v.map(([a,b])=>`<span>${a}<b>€${b}</b></span>`).join('')}</div>`:'')+
+      (it.tags&&it.tags.length?`<div class="tags">${it.tags.map(x=>{const [k,c]=x.split(':');return ico(k,c==='g'?'#34d399':'#f5b544',14)}).join('')}</div>`:'')+`</div>`;}
+    h+='<div class="gap"></div>';
+  }
+  if(!count) h+=`<div class="empty">${t('nores')}</div>`;
+  h+=`<div class="note">${ico('info','gold',18)}<span>${t('allergy')}</span></div>`;
+  document.getElementById('mcontent').innerHTML=h;
+}
+function starRow(el,val,size){el.innerHTML=[1,2,3,4,5].map(i=>`<button data-v="${i}" aria-label="${i}">${i<=val?ico('star','gold',size,true):ico('star','#a8948c',size)}</button>`).join('');el.dataset.val=val;}
+
+/* ---------- ROUTING ---------- */
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  const v=['home','join','joined','menu'].includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  closeSheet(); window.scrollTo(0,0);
+}
+let openId=null;
+function openSheet(id){closeSheet(true);openId=id;document.getElementById('overlay').classList.add('on');document.getElementById('s-'+id).classList.add('on');
+  if(id==='feedback'){document.getElementById('fbForm').style.display='flex';document.getElementById('fbDone').style.display='none';}
+}
+function closeSheet(){if(!openId)return;document.getElementById('s-'+openId).classList.remove('on');document.getElementById('overlay').classList.remove('on');openId=null;}
+let tt; function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200);}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){openSheet(o.dataset.open);return;}
+  if(e.target.closest('[data-close]')||e.target.id==='overlay'){closeSheet();return;}
+  const lg=e.target.closest('[data-lang]'); if(lg){L=lg.dataset.lang;localStorageSet('tb-lang',L);applyLang();setTimeout(closeSheet,180);return;}
+  const tb=e.target.closest('[data-tab]'); if(tb){tab=tb.dataset.tab;curCat=null;document.getElementById('q').value='';renderMenu();return;}
+  const ct=e.target.closest('[data-cat]'); if(ct){curCat=ct.dataset.cat;document.querySelectorAll('#cats [data-cat]').forEach(b=>b.classList.toggle('on',b===ct));const s=document.getElementById('sec-'+curCat);if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(e.target.closest('#sToggle')){const b=document.getElementById('searchBox');b.classList.toggle('on');if(b.classList.contains('on'))document.getElementById('q').focus();return;}
+  const cp=e.target.closest('[data-copy]'); if(cp){const v=cp.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{}).finally(()=>toast(t('copied')+' ✓'));return;}
+  const ts=e.target.closest('[data-toast]'); if(ts){toast(t(ts.dataset.toast));return;}
+  const st=e.target.closest('#rStars button,#fStars button'); if(st){const row=st.parentElement;starRow(row,+st.dataset.v,row.id==='rStars'?34:30);return;}
+});
+document.getElementById('pwEye').addEventListener('click',()=>{const p=document.getElementById('pw');p.textContent=p.textContent.startsWith('•')?'Georgia2026':'••••••••••';});
+document.getElementById('q').addEventListener('input',renderMenu);
+document.getElementById('joinForm').addEventListener('submit',e=>{
+  e.preventDefault(); let ok=true;
+  for(const [f,i] of [['f-phone','phone'],['f-first','first'],['f-last','last']]){const bad=!document.getElementById(i).value.trim();document.getElementById(f).classList.toggle('err',bad);if(bad)ok=false;}
+  if(!ok){toast(t('fillReq'));return;}
+  const n=document.getElementById('first').value.trim(), ln=document.getElementById('last').value.trim();
+  document.getElementById('welcomeName').textContent=n.toUpperCase();
+  document.getElementById('cardName').textContent=n+' '+ln;
+  location.hash='#joined';
+});
+document.getElementById('fbSend').addEventListener('click',()=>{
+  if(!+document.getElementById('fStars').dataset.val){toast(t('rateFirst'));return;}
+  document.getElementById('fbForm').style.display='none';document.getElementById('fbDone').style.display='flex';
+});
+let ty=null; document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});s.addEventListener('touchend',e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>90&&s.scrollTop<=0)closeSheet();ty=null;});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+window.addEventListener('hashchange',route);
+
+/* ---------- INIT ---------- */
+const BGF='radial-gradient(120% 80% at 70% 20%,#7a2a1c 0%,#3a0d14 45%,#120609 100%)';
+document.getElementById('hero').style.backgroundImage=`url('${LOCAL.cover}'),url('${IMG.cover}'),${BGF}`;
+document.getElementById('strip').style.backgroundImage=`url('${LOCAL.cover}'),url('${IMG.cover}'),${BGF}`;
+document.getElementById('menuCard').style.backgroundImage=`linear-gradient(90deg,rgba(18,5,8,.92),rgba(18,5,8,.55) 65%,rgba(18,5,8,.15)),url('${LOCAL.wine}'),url('${IMG.wine}'),linear-gradient(120deg,#4a1a14,#1e080b)`;
+document.querySelectorAll('.logo').forEach(e=>{e.textContent='TB';const im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onload=()=>{e.textContent='';e.appendChild(im)};im.onerror=()=>{if(im.src.indexOf('images/')>-1)im.src=IMG.logo};im.src=LOCAL.logo;});
+paintIcons(); starRow(document.getElementById('rStars'),5,34); starRow(document.getElementById('fStars'),0,30);
+applyLang(); route();
+</script>
+</body>
+</html>
