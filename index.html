@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 @media(min-width:600px){body{padding:28px 0;align-items:flex-start}.app{min-height:860px;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(197,160,89,.15);overflow:hidden}}
 .view{display:none;padding-bottom:36px;animation:fade .35s ease}
 .view.on{display:block}
-body.kb .view.on{padding-bottom:65vh}
+body.kb .view.on{padding-bottom:45vh}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .serif{font-family:Cinzel,serif;font-weight:400}
 .over{font-size:10px;font-weight:600;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
@@ -597,8 +597,9 @@ document.addEventListener('focusin',e=>{
   if(!e.target.matches||!e.target.matches('input,textarea')||e.target.closest('.sheet'))return;
   clearTimeout(kbT); document.body.classList.add('kb');
   const el=e.target;
-  const go=()=>{const r=el.getBoundingClientRect();const top=(window.visualViewport?window.visualViewport.offsetTop:0);window.scrollTo({top:window.scrollY+r.top-top-110,behavior:'smooth'});};
-  setTimeout(go,60); setTimeout(go,380);
+  // let the browser do its own scroll first; correct only if the field is still hidden
+  setTimeout(()=>{const vv=window.visualViewport;const vh=vv?vv.height:window.innerHeight;const r=el.getBoundingClientRect();
+    const over=r.bottom-(vh-24); if(over>0) window.scrollBy({top:over,behavior:'smooth'});},450);
 });
 document.addEventListener('focusout',()=>{kbT=setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea'))document.body.classList.remove('kb');},250);});
 window.addEventListener('hashchange',route);
