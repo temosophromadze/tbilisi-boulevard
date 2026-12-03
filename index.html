@@ -53,7 +53,10 @@ svg{display:block}
 .loy-in h3{font-family:Cinzel,serif;font-weight:400;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
 .btn-gold{background:linear-gradient(90deg,#dcbb78,#b8954f);color:#1f0a0d;font-weight:700;letter-spacing:.16em;font-size:12px;border-radius:4px;padding:11px 18px;text-transform:uppercase}
 /* menu card */
-.menu-card{height:96px;border-radius:4px;border:1px solid rgba(197,160,89,.35);display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 18px;background:linear-gradient(90deg,rgba(18,5,8,.92),rgba(18,5,8,.55) 65%,rgba(18,5,8,.15)),center/cover no-repeat;text-align:left;width:100%}
+.menu-card{position:relative;overflow:hidden;height:104px;border-radius:4px;border:1px solid rgba(197,160,89,.45);display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 18px;background:radial-gradient(130% 160% at 100% 50%,#5a1420 0%,#2a080e 55%,#170609 100%);text-align:left;width:100%}
+.menu-card>*{position:relative;z-index:1}
+.menu-card .art{position:absolute;z-index:0;right:52px;top:50%;transform:translateY(-50%);opacity:.55}
+.menu-card .pat{position:absolute;z-index:0;inset:0;opacity:.07;background-image:radial-gradient(circle at 1px 1px,#c5a059 1px,transparent 1.4px);background-size:12px 12px}
 .menu-card h3{font-family:Cinzel,serif;font-weight:400;font-size:17px;letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
 .arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(197,160,89,.7);background:rgba(0,0,0,.35)}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 2px}
@@ -73,7 +76,7 @@ svg{display:block}
 .strip{position:relative;height:190px;background:radial-gradient(120% 90% at 70% 10%,#7a2a1c,#3a0d14 55%,#120609);background-size:cover;background-position:center}
 .strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,5,10,.6),var(--bg))}
 .strip .top{position:absolute;z-index:2;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
-.strip .logo{position:absolute;z-index:2;width:84px;height:84px;left:50%;bottom:-42px;transform:translateX(-50%)}
+.strip .logo{font-size:28px;position:absolute;z-index:2;width:84px;height:84px;left:50%;bottom:-42px;transform:translateX(-50%)}
 .title{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 28px 22px}
 .title h1{font-family:Cinzel,serif;font-weight:400;font-size:26px;letter-spacing:.08em;text-transform:uppercase}
 .title p{font-size:13px;line-height:20px;color:var(--bei);opacity:.7}
@@ -106,7 +109,7 @@ form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
 /* MENU */
 .mbar{display:flex;align-items:center;gap:12px;padding:16px 20px 14px}
 .mbar .brand{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
-.mbar .brand .logo{width:36px;height:36px;border-width:1px;box-shadow:none}
+.mbar .brand .logo{width:36px;height:36px;border-width:1px;box-shadow:none;font-size:13px}
 .mbar .round,.mbar .chip-btn{background:var(--surf);backdrop-filter:none}
 .mtabs{margin:0 20px 14px;display:flex;gap:4px;padding:4px;border-radius:4px;background:var(--surf);border:1px solid rgba(197,160,89,.2)}
 .mtabs button{flex:1;padding:10px 0;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--bei);opacity:.7}
@@ -142,7 +145,7 @@ form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
 /* SHEETS */
 .overlay{position:absolute;inset:0;z-index:40;background:rgba(8,2,4,.72);opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:50;left:50%;bottom:var(--kb,0px);width:100%;max-width:430px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border:1px solid rgba(197,160,89,.35);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center}
+.sheet{position:fixed;z-index:50;left:50%;bottom:0;width:100%;max-width:430px;transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);background:var(--sheet);border:1px solid rgba(197,160,89,.35);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 24px calc(30px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center}
 .sheet{visibility:hidden}.sheet.on{transform:translate(-50%,0);visibility:visible}
 @media(min-width:600px){.app{transform:translateZ(0)}.sheet{position:absolute}}
 .handle{width:40px;height:4px;border-radius:2px;background:rgba(244,239,230,.2)}
@@ -161,6 +164,10 @@ form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
 .stars button svg{width:34px;height:34px}
 .ghost{padding:14px 0 4px;font-size:13px;font-weight:600;color:var(--bei);opacity:.7}
 .fbody{width:100%;display:flex;flex-direction:column}
+.fbpage{padding:4px 24px 0;display:flex;flex-direction:column;align-items:center}
+.fbpage h2{font-family:Cinzel,serif;font-weight:400;font-size:22px;letter-spacing:.06em;margin-top:14px;text-align:center;text-transform:uppercase}
+.fbpage .sub{font-size:13px;line-height:20px;color:var(--bei);opacity:.7;text-align:center;margin:8px 0 24px}
+.fbpage textarea,.fbpage .inp{scroll-margin:120px}
 .fbody .lab{font-size:13px;font-weight:600;margin:0 0 8px}
 .fbody .lab i{font-style:normal;font-weight:400;color:var(--mut);margin-left:6px;font-size:12px}
 .fbody .stars{gap:8px;margin-bottom:18px}
@@ -209,6 +216,8 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
       </div>
     </a>
     <a class="menu-card" id="menuCard" href="#menu">
+      <span class="pat"></span>
+      <svg class="art" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#c5a059" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="48" r="40" stroke-opacity=".25"/><circle cx="48" cy="48" r="33" stroke-opacity=".45"/><path d="M28 58h40" stroke-opacity=".9"/><path d="M31 58a17 17 0 0 1 34 0" stroke-opacity=".9"/><path d="M48 41v-3" stroke-opacity=".9"/><circle cx="48" cy="36.5" r="1.6" stroke-opacity=".9"/><path d="M24 62h48" stroke-opacity=".5"/><path d="M14 30c6 2 10 6 12 12M82 30c-6 2-10 6-12 12" stroke-opacity=".35"/></svg>
       <div><div class="over" style="font-size:9px" data-t="ourmenu"></div><h3 data-t="discover"></h3></div>
       <span class="arrow"><span data-ico="arrow" data-c="gold" data-s="16"></span></span>
     </a>
@@ -216,7 +225,7 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
     <div class="list">
       <button class="row" data-open="wifi"><span class="ic" data-ico="wifi" data-c="gold" data-s="18"></span><span class="t"><b data-t="wifiRow"></b><span>TbilisiBoulevard_Guest · <i style="font-style:normal" data-t="tapJoin"></i></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
       <button class="row" data-open="review"><span class="ic" data-ico="star" data-c="gold" data-s="18"></span><span class="t"><b data-t="reviewRow"></b><span data-t="reviewSub"></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
-      <button class="row" data-open="feedback"><span class="ic" data-ico="msg" data-c="gold" data-s="18"></span><span class="t"><b data-t="fbRow"></b><span data-t="fbSub"></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></button>
+      <a class="row" href="#feedback"><span class="ic" data-ico="msg" data-c="gold" data-s="18"></span><span class="t"><b data-t="fbRow"></b><span data-t="fbSub"></span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></a>
       <a class="row" href="https://tbilisiboulevardbcn.com/" target="_blank" rel="noopener"><span class="ic" data-ico="globe" data-c="gold" data-s="18"></span><span class="t"><b data-t="webRow"></b><span>tbilisiboulevardbcn.com</span></span><span data-ico="chevR" data-c="gold" data-s="16"></span></a>
     </div>
     <div class="orn" style="padding-top:22px"><span class="over" style="color:var(--mut)" data-t="follow"></span></div>
@@ -295,6 +304,37 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
   <div class="foot" data-th="powered"></div>
 </section>
 
+<!-- FEEDBACK PAGE -->
+<section class="view" id="v-feedback">
+  <div class="mbar">
+    <a class="round" href="#home" aria-label="Back"><span data-ico="back" data-s="18"></span></a>
+    <div class="brand"><div class="logo"></div><div><div class="serif" style="font-size:13px;letter-spacing:.08em">TBILISI BOULEVARD</div><div class="over" style="font-size:9px" data-t="privateOver"></div></div></div>
+    <button class="chip-btn" data-open="lang" style="padding:0 8px 0 10px"><span class="lang-code">ES</span><span data-ico="chevD" data-s="12"></span></button>
+  </div>
+  <div class="fbpage" id="fbForm">
+    <span class="s-ic" style="margin-top:8px"><span data-ico="msg" data-c="gold" data-s="26"></span></span>
+    <h2 data-t="tellManager"></h2>
+    <p class="sub" data-t="fbIntro"></p>
+    <div class="fbody">
+      <div class="lab" data-t="howVisit"></div>
+      <div class="stars" id="fStars"></div>
+      <div class="lab" data-t="yourMsg"></div>
+      <textarea id="fbMsg" data-ph="msgPh"></textarea>
+      <div class="lab"><span data-t="contact"></span><i data-t="optional"></i></div>
+      <div class="two"><div class="inp" style="height:50px"><input data-ph="yourName" autocomplete="name"></div><div class="inp" style="height:50px"><input data-ph="emailPhone" autocomplete="email"></div></div>
+      <div class="small-note"><span data-ico="lock" data-c="mut" data-s="13"></span><span data-t="anon"></span></div>
+      <button class="btn-gold btn-block" id="fbSend" data-t="sendManager"></button>
+    </div>
+  </div>
+  <div class="fbpage" id="fbDone" style="display:none">
+    <span class="s-ic" style="margin-top:40px"><span data-ico="check" data-c="gold" data-s="26"></span></span>
+    <h2 data-t="thanks"></h2>
+    <p class="sub" data-t="thanksSub"></p>
+    <a class="btn-gold btn-block" href="#home" data-t="backHome"></a>
+  </div>
+  <div class="foot" data-th="powered"></div>
+</section>
+
 <div class="overlay" id="overlay"></div>
 
 <!-- SHEET: WIFI -->
@@ -320,33 +360,6 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
   <div class="stars" id="rStars"></div>
   <a class="btn-gold btn-block" id="gBtn" href="https://www.google.com/maps/search/?api=1&query=Tbilisi+Boulevard+Passeig+de+Gracia+53+Barcelona" target="_blank" rel="noopener"><span data-ico="ext" data-c="dk" data-s="17"></span><span data-t="writeReview"></span></a>
   <button class="ghost" data-close data-t="later"></button>
-</div>
-
-<!-- SHEET: FEEDBACK -->
-<div class="sheet" id="s-feedback" role="dialog" aria-modal="true">
-  <span class="handle"></span><button class="close" data-close aria-label="Close"><span data-ico="x" data-c="bei" data-s="16"></span></button>
-  <div id="fbForm" style="width:100%;display:flex;flex-direction:column;align-items:center">
-    <span class="s-ic"><span data-ico="msg" data-c="gold" data-s="26"></span></span>
-    <div class="over" data-t="privateOver"></div>
-    <h2 data-t="tellManager"></h2>
-    <p class="sub" data-t="fbIntro"></p>
-    <div class="fbody">
-      <div class="lab" data-t="howVisit"></div>
-      <div class="stars" id="fStars"></div>
-      <div class="lab" data-t="yourMsg"></div>
-      <textarea id="fbMsg" data-ph="msgPh"></textarea>
-      <div class="lab"><span data-t="contact"></span><i data-t="optional"></i></div>
-      <div class="two"><div class="inp" style="height:50px"><input data-ph="yourName"></div><div class="inp" style="height:50px"><input data-ph="emailPhone"></div></div>
-      <div class="small-note"><span data-ico="lock" data-c="mut" data-s="13"></span><span data-t="anon"></span></div>
-      <button class="btn-gold btn-block" id="fbSend" data-t="sendManager"></button>
-    </div>
-  </div>
-  <div id="fbDone" class="ok" style="display:none">
-    <span class="s-ic"><span data-ico="check" data-c="gold" data-s="26"></span></span>
-    <h2 data-t="thanks"></h2>
-    <p class="sub" style="margin-bottom:10px" data-t="thanksSub"></p>
-    <button class="btn-gold btn-block" data-close data-t="done"></button>
-  </div>
 </div>
 
 <!-- SHEET: LANGUAGE -->
@@ -536,13 +549,13 @@ function starRow(el,val,size){el.innerHTML=[1,2,3,4,5].map(i=>`<button data-v="$
 /* ---------- ROUTING ---------- */
 function route(){
   const h=(location.hash||'#home').slice(1);
-  const v=['home','join','joined','menu'].includes(h)?h:'home';
+  const v=['home','join','joined','menu','feedback'].includes(h)?h:'home';
+  if(v==='feedback'){document.getElementById('fbForm').style.display='flex';document.getElementById('fbDone').style.display='none';}
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   closeSheet(); window.scrollTo(0,0);
 }
 let openId=null;
 function openSheet(id){closeSheet(true);openId=id;document.body.style.overflow='hidden';document.getElementById('overlay').classList.add('on');document.getElementById('s-'+id).classList.add('on');
-  if(id==='feedback'){document.getElementById('fbForm').style.display='flex';document.getElementById('fbDone').style.display='none';}
 }
 function closeSheet(){document.body.style.overflow='';if(!openId)return;document.getElementById('s-'+openId).classList.remove('on');document.getElementById('overlay').classList.remove('on');openId=null;}
 let tt; function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200);}
@@ -573,23 +586,17 @@ document.getElementById('joinForm').addEventListener('submit',e=>{
 });
 document.getElementById('fbSend').addEventListener('click',()=>{
   if(!+document.getElementById('fStars').dataset.val){toast(t('rateFirst'));return;}
-  document.getElementById('fbForm').style.display='none';document.getElementById('fbDone').style.display='flex';
+  document.getElementById('fbForm').style.display='none';document.getElementById('fbDone').style.display='flex';window.scrollTo(0,0);
 });
 let ty=null; document.querySelectorAll('.sheet').forEach(s=>{s.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});s.addEventListener('touchend',e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>90&&s.scrollTop<=0)closeSheet();ty=null;});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
-/* keep sheets above the on-screen keyboard */
-const vv=window.visualViewport;
-function fitVV(){if(!vv)return;const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',kb+'px');document.documentElement.style.setProperty('--vh',vv.height+'px');}
-if(vv){vv.addEventListener('resize',fitVV);vv.addEventListener('scroll',fitVV);fitVV();}
-document.addEventListener('focusin',e=>{const sh=e.target.closest&&e.target.closest('.sheet');if(sh&&e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300);});
-document.addEventListener('focusout',()=>setTimeout(()=>{if(vv&&!document.activeElement.matches('input,textarea'))window.scrollTo(window.scrollX,window.scrollY);},100));
 window.addEventListener('hashchange',route);
 
 /* ---------- INIT ---------- */
 const BGF='radial-gradient(120% 80% at 70% 20%,#7a2a1c 0%,#3a0d14 45%,#120609 100%)';
 document.getElementById('hero').style.backgroundImage=`url('${LOCAL.cover}'),url('${IMG.cover}'),${BGF}`;
 document.getElementById('strip').style.backgroundImage=`url('${LOCAL.cover}'),url('${IMG.cover}'),${BGF}`;
-document.getElementById('menuCard').style.backgroundImage=`linear-gradient(90deg,rgba(18,5,8,.92),rgba(18,5,8,.55) 65%,rgba(18,5,8,.15)),url('${LOCAL.wine}'),url('${IMG.wine}'),linear-gradient(120deg,#4a1a14,#1e080b)`;
+
 document.querySelectorAll('.logo').forEach(e=>{e.textContent='TB';const im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onload=()=>{e.textContent='';e.appendChild(im)};im.onerror=()=>{if(im.src.indexOf('images/')>-1)im.src=IMG.logo};im.src=LOCAL.logo;});
 paintIcons(); starRow(document.getElementById('rStars'),5,34); starRow(document.getElementById('fStars'),0,30);
 applyLang(); route();
