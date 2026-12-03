@@ -94,6 +94,10 @@ form{padding:0 20px;display:flex;flex-direction:column;gap:18px}
 .inp select{flex:none;appearance:none;-webkit-appearance:none;padding-right:2px;font-weight:500}
 .inp .sep{width:1px;height:24px;background:rgba(197,160,89,.3)}
 .inp input[type=date]{color-scheme:dark}
+.calbtn{position:relative;width:40px;height:40px;margin-right:-8px;display:grid;place-items:center;border-radius:10px;cursor:pointer}
+.calbtn:active{background:rgba(197,160,89,.12)}
+.calbtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color-scheme:dark}
+.calbtn input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .two{display:flex;gap:12px}.two>*{flex:1;min-width:0}
 .hint{font-size:11px;color:var(--mut)}
 .err .inp{border-color:var(--amb)}
@@ -266,7 +270,7 @@ textarea:focus{border-color:rgba(197,160,89,.8)}
       <div class="field" id="f-first"><label data-t="first"></label><div class="inp"><input id="first" data-ph="firstPh" autocomplete="given-name"></div></div>
       <div class="field" id="f-last"><label data-t="last"></label><div class="inp"><input id="last" data-ph="lastPh" autocomplete="family-name"></div></div>
     </div>
-    <div class="field"><label data-t="dob"></label><div class="inp"><input id="dob" type="text" inputmode="numeric" maxlength="14" data-ph="dobPh" autocomplete="bday"><span data-ico="cal" data-c="gold" data-s="18"></span></div><span class="hint" data-t="dobHint"></span></div>
+    <div class="field"><label data-t="dob"></label><div class="inp"><input id="dob" type="text" inputmode="numeric" maxlength="14" data-ph="dobPh" autocomplete="bday"><label class="calbtn" aria-label="Calendar"><span data-ico="cal" data-c="gold" data-s="18"></span><input id="dobPick" type="date" min="1920-01-01" tabindex="-1"></label></div><span class="hint" data-t="dobHint"></span></div>
     <div class="field"><label><span data-t="email"></span><i data-t="optional"></i></label><div class="inp"><input id="email" type="email" placeholder="hello@example.com" autocomplete="email"></div></div>
     <button class="btn-gold btn-block" type="submit" style="margin-top:8px" data-t="register"></button>
     <div class="privacy"><span data-ico="lock" data-c="mut" data-s="13"></span><span data-t="privacy"></span></div>
@@ -575,6 +579,9 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('pwEye').addEventListener('click',()=>{const p=document.getElementById('pw');p.textContent=p.textContent.startsWith('•')?'Georgia2026':'••••••••••';});
 document.getElementById('q').addEventListener('input',renderMenu);
+const dp=document.getElementById('dobPick'); dp.max=new Date().toISOString().slice(0,10);
+dp.addEventListener('change',()=>{if(!dp.value)return;const [y,m,d]=dp.value.split('-');document.getElementById('dob').value=d+' / '+m+' / '+y;});
+document.querySelector('.calbtn').addEventListener('click',()=>{try{dp.showPicker&&dp.showPicker()}catch(e){}});
 document.getElementById('dob').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+=' / '+d.slice(2,4);if(d.length>4)o+=' / '+d.slice(4);e.target.value=o;});
 document.getElementById('joinForm').addEventListener('submit',e=>{
   e.preventDefault(); let ok=true;
